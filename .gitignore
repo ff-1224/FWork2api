@@ -1,0 +1,57 @@
+# ── 运行时数据（绝对不能进仓库）────────────────────────
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ── 配置与密钥 ────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+
+# ── Node / 宣传片工程 ────────────────────────────────
+node_modules/
+promo/node_modules/
+promo/build/
+promo/shotcraft/node_modules/
+promo/shotcraft/out/
+promo/shotcraft/.tmp/
+promo/shotcraft/public/
+*.mp4.tmp
+
+# ── WorkBuddy 项目数据区（本地记忆，不进仓库）──────────
+.workbuddy/
+
+# ── 日志与临时文件 ───────────────────────────────────
+*.log
+logs/
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WorkBuddy 中转站 · API Relay</title>
+<meta name="description" content="每代人有每代人要领的鸡蛋。WorkBuddy 账号池 + 18 个当季模型 + 新人礼包。">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<!-- ============================ 未登录 ============================ -->
+<div class="auth" id="auth">
+  <div class="auth-bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <section class="auth-brand">
+    <div class="brandline">
+      <span class="eggmark" aria-hidden="true"><i></i></span>
+      <div>
+        <b id="sbBrand">WorkBuddy 中转站</b>
+        <small>WORKBUDDY RELAY · API</small>
+      </div>
+    </div>
+
+    <div class="auth-copy">
+      <p class="eyebrow">NEW USER GIFT PACK</p>
+      <h1>每代人有<br>每代人要领的<em>鸡蛋</em></h1>
+      <p class="auth-sub">以前是排队领鸡蛋，现在是上线领 Token。<br>
+        绑定 WorkBuddy，签到、任务、连登一次跑完。</p>
+    </div>
+
+    <div class="card-fan" aria-hidden="true">
+      <div class="fan-card f1"><span>阿里云</span><b>1.3 亿 Token</b><i>6217 0088 4500 1300</i></div>
+      <div class="fan-card f2"><span>WorkBuddy</span><b>2000 积分</b><i>6217 0088 2000 0100</i></div>
+      <div class="fan-card f3"><span>智谱 GLM</span><b>1 亿 Token</b><i>6217 0088 5300 1000</i></div>
+    </div>
+
+    <div class="auth-facts">
+      <div><b>18</b><span>当季模型</span></div>
+      <div><b>15</b><span>新人礼包</span></div>
+      <div><b>1</b><span>一键领积分</span></div>
+      <div><b>0</b><span>令牌门槛</span></div>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-tabs" id="authTabs">
+        <button class="on" data-tab="login">登录</button>
+        <button data-tab="register">注册</button>
+        <span class="tab-ink"></span>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label class="field">
+          <span>账号</span>
+          <input id="lEmail" type="text" inputmode="text" placeholder="账号或邮箱" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="lPass" type="password" placeholder="至少 6 位" autocomplete="current-password" required>
+        </label>
+        <div class="form-msg" id="lMsg"></div>
+        <button class="btn primary wide lg" type="submit">进入中转站</button>
+        <div class="recent-accounts" id="lRecent"></div>
+      </form>
+
+      <form id="regForm" class="auth-form hidden" autocomplete="on">
+        <label class="field">
+          <span>邮箱</span>
+          <input id="rEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username" required>
+          <small id="regEmailRule">支持任意邮箱；若站主限制了域名请以提示为准</small>
+        </label>
+        <label class="field">
+          <span>设置密码</span>
+          <input id="rPass" type="password" placeholder="至少 6 位" autocomplete="new-password" required>
+        </label>
+        <label class="field">
+          <span>再输一次</span>
+          <input id="rPass2" type="password" placeholder="再输一次" autocomplete="new-password" required>
+        </label>
+        <label class="field" id="codeField" style="display:none">
+          <span>邮箱验证码</span>
+          <div class="row" style="gap:8px;align-items:center">
+            <input id="rCode" type="text" inputmode="numeric" placeholder="6 位数字" maxlength="6" autocomplete="off">
+            <button type="button" class="btn sm ghost" id="btnSendCode" style="white-space:nowrap">获取验证码</button>
+          </div>
+          <small>验证码发到上面填的 QQ 邮箱，10 分钟内有效</small>
+        </label>
+        <label class="field">
+          <span>邀请码（选填）</span>
+          <input id="rInvite" type="text" placeholder="填写后邀请人可得奖励" autocomplete="off" spellcheck="false">
+          <small>新人礼包照常全额领取，不会因为填了邀请码而减少</small>
+        </label>
+        <div class="form-msg" id="rMsg"></div>
+        <button class="btn primary wide lg" type="submit">注册并领取积分</button>
+        <p class="tiny">注册即视为同意「个人学习用、风险自担」，别拿它跑生产。</p>
+      </form>
+
+      <div class="auth-foot">
+        <span class="dot"></span> 服务在线
+        <a href="#/faq" id="authFaq">常见问题</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ 已登录 ============================ -->
+<div class="app hidden" id="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="#/dashboard" data-nav>
+      <span class="eggmark small" aria-hidden="true"><i></i></span>
+      <div><b id="sbName">WorkBuddy 中转站</b><small>WORKBUDDY RELAY</small></div>
+    </a>
+
+    <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="模式">
+      <button class="on" data-mode="standard">国模分组1</button>
+      <button data-mode="work">Work分组2</button>
+      <span class="ms-ink"></span>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sb-balance" id="sbBalance">
+      <div class="sb-bal-top"><span>账户余额</span><button class="link" data-go="recharge">充值</button></div>
+      <b id="sbBal">0</b>
+      <div class="sb-bal-sub"><span>今日消费</span><i id="sbCost">0</i></div>
+    </div>
+
+    <div class="sb-user" id="sbUser">
+      <div class="avatar" id="sbAvatar">U</div>
+      <div class="sb-user-t"><b id="sbEmail">-</b><small id="sbRole">普通用户</small></div>
+      <button class="iconbtn" id="btnSwitch" title="切换账号" aria-label="切换账号"></button>
+      <button class="iconbtn" id="btnLogout" title="退出账号" aria-label="退出账号"></button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconbtn menu" id="btnMenu" aria-label="菜单"></button>
+      <div class="crumbs">
+        <span id="crumbRoot">控制台</span><i>/</i><b id="crumb">仪表盘</b>
+      </div>
+      <div class="top-actions">
+        <button class="pillbtn" id="btnTheme" title="切换主题" aria-label="切换主题"></button>
+        <button class="pillbtn" id="btnAnn" title="公告" aria-label="公告"><span class="bell-dot" id="bellDot"></span></button>
+        <button class="pillbtn doc" id="btnDocs">API 文档</button>
+        <div class="top-user" id="topUser">
+          <span id="topEmail">-</span>
+          <div class="avatar sm" id="topAvatar">U</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="view" id="view" aria-live="polite"></div>
+
+    <footer class="foot">
+      <span>自建自用 · 请遵守上游服务条款</span>
+      <span id="footMeta">WorkBuddy / 18 models / 15 gifts</span>
+    </footer>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
