@@ -76,7 +76,7 @@ export const GridLines: React.FC<{
 /** 角标：全片一致的品牌小标 */
 export const CornerMark: React.FC<{ dark?: boolean; label?: string }> = ({
   dark,
-  label = 'DANKO RELAY',
+  label = 'WORKBUDDY RELAY',
 }) => (
   <div
     style={{

@@ -5,7 +5,7 @@ import { EggOrb } from '../components/Egg';
 import { C, F, clamp, mulberry32 } from '../theme';
 
 const out = Easing.bezier(0.16, 1, 0.3, 1);
-const TITLE = '蛋壳中转站';
+const TITLE = 'WorkBuddy 中转站';
 
 const rand = mulberry32(20261125);
 const DOTS = Array.from({ length: 22 }, () => ({
@@ -90,7 +90,7 @@ export const CTA: React.FC = () => {
               opacity: clamp((f - 26) / 16),
             }}
           >
-            DANKO RELAY · AI 模型中转
+            WORKBUDDY RELAY · AI 模型中转
           </div>
         </div>
       </div>
@@ -108,7 +108,7 @@ export const CTA: React.FC = () => {
         }}
       >
         <div style={{ fontSize: 40, color: C.ink2, opacity: clamp((f - 34) / 16) }}>
-          每代人有每代人要领的鸡蛋
+          把账号池和本地模型缝在一起
         </div>
         <div
           style={{

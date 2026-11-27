@@ -187,7 +187,7 @@ export const Endpoint: React.FC = () => {
               }}
             />
             <div style={{ position: 'absolute', right: -110, top: -110, width: 340, height: 340, borderRadius: '50%', border: '1px solid rgba(255,255,255,.18)' }} />
-            <div style={{ fontFamily: F.mono, fontSize: 17, letterSpacing: 5, opacity: 0.82 }}>DANKO RELAY</div>
+            <div style={{ fontFamily: F.mono, fontSize: 17, letterSpacing: 5, opacity: 0.82 }}>WORKBUDDY RELAY</div>
             <div style={{ fontFamily: F.serif, fontSize: 46, fontWeight: 600, marginTop: 10, letterSpacing: 1 }}>中转核心</div>
             <div style={{ fontFamily: F.mono, fontSize: 24, marginTop: 22, opacity: 0.95, letterSpacing: 0.4 }}>
               your-relay.example.com

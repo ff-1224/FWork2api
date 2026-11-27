@@ -1,7 +1,7 @@
 import React from 'react';
 import { C, F } from '../theme';
 
-/** 蛋壳核心：品牌主角。椭圆蛋体 + 三道轨道环 + 环绕光点 */
+/** 蛋形主体：品牌主角。椭圆蛋体 + 三道轨道环 + 环绕光点 */
 export const EggOrb: React.FC<{
   size?: number;
   spin?: number;

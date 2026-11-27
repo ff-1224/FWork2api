@@ -5,7 +5,7 @@ import { EggOrb } from '../components/Egg';
 import { C, F, clamp } from '../theme';
 
 const out = Easing.bezier(0.16, 1, 0.3, 1);
-const TITLE = '蛋壳中转站';
+const TITLE = 'WorkBuddy 中转站';
 
 export const Open: React.FC = () => {
   const f = useCurrentFrame();
@@ -83,7 +83,7 @@ export const Open: React.FC = () => {
             opacity: clamp((f - 50) / 16),
           }}
         >
-          DANKO RELAY · AI 模型中转
+          WORKBUDDY RELAY · AI 模型中转
         </div>
 
         <div
@@ -99,7 +99,7 @@ export const Open: React.FC = () => {
             transform: `translateY(${(1 - clamp((f - 72) / 18)) * 14}px)`,
           }}
         >
-          每代人有每代人要领的鸡蛋
+          把账号池和本地模型缝在一起
         </div>
       </AbsoluteFill>
       <CornerMark />

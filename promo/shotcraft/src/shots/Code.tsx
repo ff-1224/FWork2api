@@ -105,7 +105,7 @@ export const Code: React.FC = () => {
             <span key={c} style={{ width: 12, height: 12, borderRadius: 99, background: c, opacity: 0.85 }} />
           ))}
           <span style={{ fontFamily: F.mono, fontSize: 17, color: 'rgba(242,240,232,0.34)', marginLeft: 12 }}>
-            bash — danko-relay
+            bash — workerbuddy-relay
           </span>
         </div>
 
@@ -142,7 +142,7 @@ export const Code: React.FC = () => {
               {': {'}
               <span style={{ color: C.accent2 }}>"content"</span>
               {': '}
-              <span style={{ color: '#7fd6b8' }}>"你好，这里是蛋壳中转站。"</span>
+              <span style={{ color: '#7fd6b8' }}>"你好，这里是WorkBuddy 中转站。"</span>
               {'}}],'}
             </div>
             <div style={{ color: '#f2f0e8', whiteSpace: 'pre' }}>
